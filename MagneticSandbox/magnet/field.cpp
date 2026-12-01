@@ -15,7 +15,7 @@ Vector2 magneticInductionInPoint(const magnet& mg, Vector2 point) {
 	}
 
 	Vector2 rDir = Vector2Scale(r, 1.0f / distance);
-	Vector2 mDir = { cosf(mg.rotation), sinf(mg.rotation) };
+	Vector2 mDir = { cosf(mg.rotation * DEG2RAD), sinf(mg.rotation * DEG2RAD) };
 
 	Vector3 size = mg.getSize();
 	float volume = size.x * size.y * size.z;

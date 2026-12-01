@@ -6,12 +6,13 @@ RenderResources res;
 std::vector<std::unique_ptr<baseObject>> sceneObjects;
 FieldView fieldView;
 
+
 bool initViewport() {
 	SetConfigFlags(FLAG_WINDOW_RESIZABLE);
 	InitWindow(1280, 720, "Magnetic Sandbox Simulator");
 	SetTargetFPS(60);
 	res.load();
-	fieldView.load();
+	fieldView.load(400);
 	return true;
 }
 

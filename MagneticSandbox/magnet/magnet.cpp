@@ -39,10 +39,13 @@ Vector3 magnet::getSize() const {
 void magnet::draw(const RenderResources& res) const {
 
     Vector3 center = deskToWorld(position);
-    float deg = rotation * RAD2DEG;
 
- 
-    Vector3 axis = { cosf(rotation), 0.0f, -sinf(rotation) };
+    // rotation is stored in degrees
+    float deg = rotation;              // DrawModelEx wants degrees
+    float rad = rotation * DEG2RAD;    // cosf / sinf want radians
+
+    
+    Vector3 axis = { cosf(rad), 0.0f, -sinf(rad) };
     Vector3 offset = Vector3Scale(axis, length / 4.0f);
 
     Vector3 northPos = Vector3Add(center, offset);
@@ -50,12 +53,13 @@ void magnet::draw(const RenderResources& res) const {
     Vector3 halfSize = { length / 2.0f, height, width };
     Vector3 up = { 0.0f, 1.0f, 0.0f };
 
+    
     DrawModelEx(res.box, northPos, up, deg, halfSize, RED);
     DrawModelEx(res.box, southPos, up, deg, halfSize, BLUE);
 
-
+   
     float labelSize = fminf(length / 2.0f, width) * 0.8f;
-    Vector3 lift = { 0.0f, height / 2.0f + 0.001f, 0.0f };
+    Vector3 lift = { 0.0f, height / 2.0f + height * 0.01f, 0.0f };
     Vector3 labelScale = { labelSize, 1.0f, labelSize };
 
     DrawModelEx(res.labelN, Vector3Add(northPos, lift), up, deg, labelScale, WHITE);

@@ -15,13 +15,14 @@ int main()
 	cout<< "Viewport initialized? " << initOk << endl;
 
 	auto m1 = std::make_unique<magnet>();
-	m1->position = { 1.0f, 1.0f };
-	m1->setSize(10.0f, 10.0f, 40.0f);
+	m1->position = { 0.0f, 0.0f };
+	m1->rotation = 0.0f;
+	m1->setSize(100.0f, 100.0f, 400.0f);
 	m1->setRemanence(1.3f);
 
 	sceneObjects.push_back(std::move(m1));
 
-	auto m2 = std::make_unique<magnet>();
+	/*auto m2 = std::make_unique<magnet>();
 	m2->position = { 0.0f, 0.0f };
 	m2->setSize(10.0f, 10.0f, 40.0f);
 	m2->setRemanence(2.6f);
@@ -33,7 +34,7 @@ int main()
 	m3->setSize(10.0f, 10.0f, 40.0f);
 	m3->setRemanence(10.0f);
 
-	sceneObjects.push_back(std::move(m3));
+	sceneObjects.push_back(std::move(m3));*/
 
 	
 	

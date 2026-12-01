@@ -26,7 +26,7 @@ public:
 	virtual const char* typeName() const = 0;
 
 	Vector2 position{ 0.0f, 0.0f };         // x, y on the desk
-	float rotation = 0.0f;                     // rotation φ
+	float rotation = 45.0f;                     // rotation φ in degrees
 	bool grounded = true;
 };
 
